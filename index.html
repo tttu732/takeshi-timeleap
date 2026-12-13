@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>タケシ タイムリープ｜原始からはじまる ハクスラ冒険（iPhone）</title>
+<meta name="description" content="生成AIの実験で数万年前に飛ばされた工学博士タケシ。なぐって、拾って、発明して、石器時代から現代まで6つの時代をかけのぼるiPhone向けハクスラアクション。基本プレイ無料。">
+<meta name="theme-color" content="#121a3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="タケシ タイムリープ">
+<meta property="og:title" content="タケシ タイムリープ｜なぐって、拾って、発明して、現代へ。">
+<meta property="og:description" content="原始からはじまる、ゆるいハクスラ冒険。6つの時代と18の発明で、毛皮一枚から現代へ帰ろう。">
+<meta property="og:url" content="https://tttu732.github.io/takeshi-timeleap/">
+<meta property="og:image" content="https://tttu732.github.io/takeshi-timeleap/img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="preload" as="image" href="img/title/7.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 1 ヒーロー：タイトル画面と同じ7枚のレイヤーを重ねて奥行きを出す ============ -->
+<header class="hero" id="top">
+  <div class="hero-sky" aria-hidden="true"></div>
+  <div class="stage" aria-hidden="true">
+    <!-- 奥（7）→手前（1）。data-depth：タケシ（0.7）を中心に、奥と手前が逆向きにずれる -->
+    <div class="layer" style="--d:0"><img src="img/title/7.webp" alt="" fetchpriority="high"></div>
+    <div class="layer" style="--d:0.12"><img src="img/title/6.webp" alt=""></div>
+    <div class="haze haze-far"></div>
+    <div class="layer cloud" style="--d:0.3"><img src="img/title/5.webp" alt=""></div>
+    <div class="layer" style="--d:0.45"><img src="img/title/4.webp" alt=""></div>
+    <div class="haze haze-near"></div>
+    <div class="layer" style="--d:0.7"><div class="club"><img src="img/title/3.webp" alt=""></div></div>
+    <div class="layer" style="--d:0.7"><div class="breath"><img src="img/title/2.webp" alt=""></div></div>
+    <div class="layer" style="--d:1"><img src="img/title/1.webp" alt=""></div>
+  </div>
+
+  <div class="hero-copy">
+    <p class="kicker">原始からはじまる ハクスラ冒険</p>
+    <h1 class="logo"><span>タケシ</span><span>タイムリープ</span></h1>
+    <button class="voice-btn hero-voice" type="button" data-voice="title" aria-label="タイトルコールを聞く">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg>
+      <span>タイトルコール</span>
+    </button>
+  </div>
+
+  <div class="hero-cta">
+    <p class="catch">なぐって、拾って、発明して、現代へ。</p>
+    <div class="store">
+      <!-- 公開前：「近日公開」。公開後は Apple 公式の「App Storeからダウンロード」バッジ（日本語SVG）を img/appstore-badge-ja.svg に置き、下のコメントと入れかえる -->
+      <span class="badge soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>App Store で近日公開</span>
+      <!-- <a class="badge-official" href="https://apps.apple.com/jp/app/id0000000000"><img src="img/appstore-badge-ja.svg" alt="App Storeからダウンロード" height="54"></a> -->
+      <span class="free">基本プレイ無料</span>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#story" aria-label="下へ">SCROLL</a>
+</header>
+
+<main>
+  <!-- ============ 2 ストーリー ============ -->
+  <section class="story" id="story">
+    <div class="wrap story-grid">
+      <figure class="story-art reveal">
+        <img src="img/lab.webp" alt="研究室でタイムリープ装置を前にした工学博士タケシ" loading="lazy" width="900" height="1350">
+      </figure>
+      <div class="story-text reveal">
+        <p class="eyebrow">STORY</p>
+        <h2 class="h2">ハムスターは帰ってきた。<br>ぼくは、帰れなかった。</h2>
+        <p>工学博士のタケシは、生成AIの力をかりて、ついにタイムリープ装置を完成させた。ところが実験動物での試験中、装置のまんなかにいたのは——タケシ自身だった。</p>
+        <p>気がつくと、そこは数万年前の大地。白衣は消え、着ているのは毛皮一枚。</p>
+        <blockquote class="quote">
+          <button class="voice-btn" type="button" data-voice="prologue3" aria-label="セリフを聞く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg></button>
+          <p>……まじか。でも工学博士をなめるなよ。<br><b>道具がなければ、つくればいい。</b></p>
+        </blockquote>
+        <blockquote class="quote">
+          <button class="voice-btn" type="button" data-voice="prologue4" aria-label="セリフを聞く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg></button>
+          <p>時代をのぼって、文明を発展させて、<br><b>現代に帰ってやる！</b></p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 6つの時代 ============ -->
+  <section class="eras" id="eras">
+    <div class="wrap">
+      <p class="eyebrow light">6 ERAS</p>
+      <h2 class="h2 light">石器から現代まで、<br class="sp">6つの時代をかけのぼれ。</h2>
+      <p class="lead light">時代ごとに、タケシの姿も、敵も、ボスも、拾える素材もがらりと変わる。</p>
+
+      <div class="era-tabs" role="tablist" aria-label="時代をえらぶ"></div>
+
+      <div class="era-panel" id="era-panel" role="tabpanel" aria-live="polite">
+        <div class="era-scene"><img id="era-scene" src="img/era/scene0.webp" alt=""></div>
+        <div class="era-body">
+          <div class="era-hero-wrap"><img id="era-hero" class="era-hero" src="img/era/hero0.webp" alt=""></div>
+          <div class="era-info">
+            <p class="era-no" id="era-no">ERA 1 / 6</p>
+            <div class="era-title">
+              <h3 id="era-name">石器時代</h3>
+              <button class="voice-btn small" type="button" id="era-name-voice" data-voice="era0" aria-label="時代の名前を聞く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg></button>
+            </div>
+            <p class="era-intro" id="era-intro"></p>
+            <blockquote class="era-line">
+              <button class="voice-btn small" type="button" id="era-line-voice" data-voice="line0" aria-label="この時代のタケシのセリフを聞く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg></button>
+              <p id="era-line"></p>
+            </blockquote>
+            <div class="era-foes">
+              <figure class="boss"><img id="era-boss" src="img/era/mammoth.webp" alt=""><figcaption><span>BOSS</span><b id="era-boss-name"></b></figcaption></figure>
+              <ul class="mobs" id="era-mobs"></ul>
+            </div>
+            <p class="era-mat">拾える素材：<b id="era-mat"></b></p>
+          </div>
+        </div>
+        <button class="era-nav prev" type="button" aria-label="前の時代"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="era-nav next" type="button" aria-label="次の時代"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 遊び方 ============ -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <p class="eyebrow">HOW TO PLAY</p>
+      <h2 class="h2">1回90秒。指一本で、文明が育つ。</h2>
+    </div>
+
+    <article class="feature reveal">
+      <div class="wrap feature-grid">
+        <div class="phone"><img src="img/ss_battle.webp" alt="戦闘画面：江戸の町で、群れるしのびや浪人を刀で斬りはらうタケシ" loading="lazy" width="600" height="1298"></div>
+        <div class="feature-text">
+          <p class="num">01</p>
+          <h3>なぞって、なぎはらう。</h3>
+          <p>画面のどこでも指でなぞって動くだけ。攻撃は自動。群れる敵をまとめて倒し、落とした装備と素材をかき集めよう。60秒たつと、時代のボスがやってくる。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature flip reveal">
+      <div class="wrap feature-grid">
+        <div class="phone"><img src="img/ss_level.webp" alt="レベルアップ画面：ひらめいた！ 3つの強化から1つをえらぶ" loading="lazy" width="600" height="1298"></div>
+        <div class="feature-text">
+          <p class="num">02</p>
+          <h3>レベルアップで「ひらめいた！」</h3>
+          <p>強くなるたびに、3つの「ひらめき」から1つをえらぶ。攻撃の数を増やすか、守りをかためるか。時代ごとに名前の変わる技で、毎回ちがう戦い方に。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div class="wrap feature-grid">
+        <div class="phone"><img src="img/ss_equip.webp" alt="そうび画面：レア度と付加効果のついた武器・服・お守り" loading="lazy" width="600" height="1298"></div>
+        <div class="feature-text">
+          <p class="num">03</p>
+          <h3>拾って、つけかえて、また拾う。</h3>
+          <p>武器・服・お守りは、レア度（ふつう／いい／すごい／でんせつ）と付加効果がランダム。こん棒・やり・投石・回る武器で戦い方が変わる。倒れても、拾った物はぜんぶ持ち帰れる。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature flip reveal">
+      <div class="wrap feature-grid">
+        <div class="phone"><img src="img/ss_invent.webp" alt="はつめい画面：火・車輪・土器などを素材で発明する" loading="lazy" width="600" height="1298"></div>
+        <div class="feature-text">
+          <p class="num">04</p>
+          <h3>素材で発明して、文明を発展。</h3>
+          <p>時代ごとの素材で、火から生成AIまで18の発明。発明するほど、タケシは強くなる。</p>
+          <ol class="inv-timeline" aria-label="時代ごとの発明">
+            <li><span class="t">石器</span>火・車輪・土器</li>
+            <li><span class="t">古代</span>農耕・文字・青銅器</li>
+            <li><span class="t">中世</span>鉄器・活版印刷・羅針盤</li>
+            <li><span class="t">江戸</span>火薬・医術・電気</li>
+            <li><span class="t">蒸気</span>蒸気機関・飛行機・自動車</li>
+            <li><span class="t">現代</span>コンピュータ・ワクチン・生成AI</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 5 クリア後 ============ -->
+  <section class="warp" id="warp">
+    <div class="wrap warp-grid">
+      <div class="warp-text reveal">
+        <p class="eyebrow light">AFTER THE ENDING</p>
+        <h2 class="h2 light">帰ってきても、<br>冒険は終わらない。</h2>
+        <p class="lead light">エンディングのあとは「時のゆがみ」へ。敵も装備も強くなった6つの時代を、★99までくり返し攻略できる。いくつかの発明は Lv999 まで。どこまでも強くなれる。</p>
+        <div class="stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><b>…99</b></div>
+      </div>
+      <div class="phone reveal"><img src="img/ss_boss.webp" alt="ボス戦：江戸のボス からくり大将と、そのまわりの足軽たちと戦うタケシ" loading="lazy" width="600" height="1298"></div>
+    </div>
+  </section>
+
+  <!-- ============ 6 もう一度：6時代のタケシをならべる ============ -->
+  <section class="closing">
+    <div class="lineup" aria-hidden="true">
+      <img src="img/era/hero0.webp" alt="" loading="lazy">
+      <img src="img/era/hero1.webp" alt="" loading="lazy">
+      <img src="img/era/hero2.webp" alt="" loading="lazy">
+      <img src="img/era/hero3.webp" alt="" loading="lazy">
+      <img src="img/era/hero4.webp" alt="" loading="lazy">
+      <img src="img/era/hero5.webp" alt="" loading="lazy">
+    </div>
+    <h2 class="h2 light">毛皮一枚から、白衣まで。</h2>
+    <p class="lead light">さあ、文明をはじめよう。</p>
+    <div class="store center">
+      <span class="badge soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>App Store で近日公開</span>
+      <span class="free">基本プレイ無料（広告あり）・アプリ内課金なし</span>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <img class="studio" src="img/swipaholic.png" alt="Swipaholic Games" width="180" loading="lazy">
+  <nav>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="terms.html">利用規約</a>
+    <a href="support.html">サポート・お問い合わせ</a>
+  </nav>
+  <p class="copy">© 2026 タケシ タイムリープ</p>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
